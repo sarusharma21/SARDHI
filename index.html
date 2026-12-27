@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102a2a">
+  <meta name="description" content="SARDHI — a private walking tracker.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>SARDHI — Walking Tracker</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brandmark">S</div><div><strong>SARDHI</strong><small>WALK YOUR WAY</small></div></div>
+      <span class="privacy"><span class="dot"></span> Private by default</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR WALK, YOUR DATA</p>
+      <h1>Make every<br><span>step count.</span></h1>
+      <p class="sub">Track distance with your phone's GPS. Your walking history stays on this device.</p>
+    </section>
+
+    <section class="panel tracker">
+      <div class="panel-head"><span>LIVE SESSION</span><span id="status" class="status">READY</span></div>
+      <div class="distance"><span id="distance">0.00</span><small>km</small></div>
+      <div class="stats">
+        <div><strong id="steps">0</strong><small>EST. STEPS</small></div>
+        <div><strong id="duration">00:00</strong><small>DURATION</small></div>
+        <div><strong id="pace">—</strong><small>AVG. PACE</small></div>
+      </div>
+      <div class="map-placeholder" id="mapArea">
+        <div class="map-icon">⌖</div>
+        <strong>Route preview</strong>
+        <span>Map integration can be enabled later.</span>
+        <small id="gpsMessage">GPS has not started.</small>
+      </div>
+      <label class="field">Average step length
+        <div class="step-input"><input id="stepLength" type="number" min="20" max="150" value="70" inputmode="decimal"><span>cm</span></div>
+      </label>
+      <p class="hint">Use a comfortable, ordinary walking step. Step count is an estimate.</p>
+      <div class="actions">
+        <button id="startBtn" class="primary">Start walking <span>→</span></button>
+        <button id="stopBtn" class="secondary" disabled>Stop & save</button>
+      </div>
+      <p class="notice" id="notice" role="status">Allow location access when prompted. GPS works best outdoors.</p>
+    </section>
+
+    <section class="history-section">
+      <div class="section-heading"><div><p class="eyebrow">YOUR PROGRESS</p><h2>Walking history</h2></div><button id="exportBtn" class="text-button">Export data ↓</button></div>
+      <div id="history" class="history"><div class="empty">Your completed walks will appear here.</div></div>
+      <button id="clearBtn" class="clear-button">Clear local history</button>
+    </section>
+
+    <footer><span>SARDHI V1.0</span><span>Stored on this device · No account required</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
